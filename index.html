@@ -4104,25 +4104,49 @@
             </label>
             <select id="studio-model-select" onchange="window.onStudioModelChange()" 
               class="w-full bg-slate-800 text-white border-2 border-indigo-500/50 rounded-xl px-3 py-2 text-xs sm:text-sm font-bold focus:outline-none focus:border-amber-400">
-              <optgroup label="1. Khối Chóp & Tứ Diện (Toán 11 & 12)">
-                <option value="pyramid_quad_sa">Hình chóp S.ABCD (SA ⊥ đáy)</option>
+              <optgroup label="1. Giao Điểm & Giao Tuyến Không Gian (Toán 11)">
+                <option value="pyramid_line_plane_intersection">Giao điểm MN và (ABCD) - Chóp S.ABCD</option>
+                <option value="pyramid_intersection_so">Giao tuyến (SAC) ∩ (SBD) = SO - Chóp S.ABCD</option>
+                <option value="pyramid_trapezoid_sk">Giao tuyến (SAD) ∩ (SBC) = SK (đáy thang)</option>
+                <option value="pyramid_intersection_me">Giao tuyến (ABM) ∩ (SCD) = ME</option>
+                <option value="pyramid_sd_intersection_n">Giao điểm N của SD với (ABM)</option>
+                <option value="tetra_intersection_de">Giao tuyến (DMN) ∩ (BCD) = DE - Tứ diện ABCD</option>
+                <option value="pyramid_parallel_intersection_s">Giao tuyến d qua S song song AB, CD</option>
+                <option value="desargues_space_model">Định lý Desargues (3 điểm thẳng hàng)</option>
+              </optgroup>
+              <optgroup label="2. Thiết Diện Hình Học Không Gian (Toán 11)">
+                <option value="pyramid_section_abmn">Thiết diện tứ giác ABMN - Chóp S.ABCD</option>
+                <option value="pyramid_section_mnqp">Thiết diện hình thang MNQP - Chóp S.ABCD</option>
+                <option value="tetra_section_mnp">Thiết diện tam giác MNP - Tứ diện ABCD</option>
+                <option value="tetra_midsegment_pqrs">Thiết diện hình bình hành PQRS (trung điểm)</option>
+              </optgroup>
+              <optgroup label="3. Quan Hệ Song Song & Đường Chéo Nhau (Toán 11)">
+                <option value="tetra_skew_pq_bc">Hai đường thẳng chéo nhau PQ và BC</option>
+                <option value="pyramid_om_parallel_sad">Đoạn OM song song mặt phẳng (SAD)</option>
+                <option value="pyramid_planes_parallel">Hai mặt phẳng song song (MNPQ) ∥ (ABCD)</option>
+                <option value="box_parallel_planes">Hai mặt phẳng song song (BDA') ∥ (B'D'C)</option>
+                <option value="thales_space_model">Định lý Thalès trong không gian (3 mp song song)</option>
+              </optgroup>
+              <optgroup label="4. Quan Hệ Vuông Góc, Khoảng Cách & Khối Đa Diện">
+                <option value="pyramid_quad_sa">Hình chóp S.ABCD có SA ⊥ (ABCD)</option>
                 <option value="pyramid_regular_so">Hình chóp tứ giác đều S.ABCD (SO ⊥ đáy)</option>
-                <option value="tetra_sa">Tứ diện S.ABC (SA ⊥ đáy ABC)</option>
-                <option value="tetra_regular">Khối tứ diện đều ABCD</option>
-                <option value="spatial_cross_section">Thiết diện cắt hình chóp (MNP)</option>
-                <option value="spatial_angle_dist">Góc giữa đường thẳng d và mp (P)</option>
-              </optgroup>
-              <optgroup label="2. Khối Lăng Trụ & Khối Hộp">
+                <option value="tetra_sa">Tứ diện S.ABC có SA ⊥ (ABC)</option>
+                <option value="tetra_regular">Khối tứ diện đều ABCD cạnh a</option>
+                <option value="pyramid_distance_a_sbc">Khoảng cách từ chân đ.cao A đến (SBC): AK</option>
+                <option value="cube_perp_lines_model">Hình lập phương: Đường chéo AC' ⊥ (A'BD)</option>
                 <option value="prism_triangular">Lăng trụ đứng tam giác ABC.A'B'C'</option>
-                <option value="cube_box">Hình hộp chữ nhật & Lập phương ABCD.A'B'C'D'</option>
+                <option value="cube_box">Hình hộp chữ nhật & Lập phương</option>
               </optgroup>
-              <optgroup label="3. Khối Tròn Xoay (Nón, Trụ, Cầu - Toán 9 & 12)">
+              <optgroup label="5. Khối Tròn Xoay (Nón, Trụ, Cầu - Toán 9 & 12)">
                 <option value="cone_round">Hình nón tròn xoay (Đỉnh S, R, h, l)</option>
-                <option value="cylinder_round">Hình trụ tròn xoay (Trục OO', R, h)</option>
-                <option value="sphere_round">Mặt cầu tâm O & Thiết diện cắt</option>
+                <option value="cylinder_round">Hình trụ tròn xoay (Trục OO', R, h, l = h)</option>
+                <option value="sphere_round">Mặt cầu tâm O & Thiết diện cắt bán kính r</option>
               </optgroup>
-              <optgroup label="4. Hình Học Tọa Độ Oxyz (Toán 12)">
-                <option value="oxyz_system">Hệ trục tọa độ Oxyz & Điểm M(x,y,z)</option>
+              <optgroup label="6. Hệ Trục Tọa Độ Oxyz & Vectơ Không Gian (Toán 12)">
+                <option value="oxyz_system">Hệ trục tọa độ Oxyz & Điểm M(x, y, z)</option>
+                <option value="box_vector_rule_model">Quy tắc hình hộp: AC' = AB + AD + AA'</option>
+                <option value="cross_product_oxyz_model">Tích có hướng: [a, b] vuông góc a và b</option>
+                <option value="oxyz_sphere_model">Mặt cầu tâm I(a,b,c) bán kính R trong Oxyz</option>
               </optgroup>
             </select>
           </div>
