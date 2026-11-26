@@ -345,6 +345,9 @@ function refreshIconsAndMath() {
       throwOnError: false
     });
   }
+  if (window.autoInitAll3DCanvases) {
+    window.autoInitAll3DCanvases();
+  }
 }
 
 // ==========================================
@@ -5740,6 +5743,7 @@ function openExamViewerModal(examId, category) {
               </div>
               <span class="text-[10px] text-slate-400 font-mono shrink-0">${q.points}đ</span>
             </div>
+            ${(typeof window.getSpatialIllustrationHtml === 'function') ? window.getSpatialIllustrationHtml(q.question, exam.grade, exam.scope) : ''}
             
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
               ${q.options.map(opt => `
@@ -5780,6 +5784,7 @@ function openExamViewerModal(examId, category) {
               </div>
               <span class="text-[10px] text-slate-400 font-mono shrink-0">${q.points}đ</span>
             </div>
+            ${(typeof window.getSpatialIllustrationHtml === 'function') ? window.getSpatialIllustrationHtml(q.question, exam.grade, exam.scope) : ''}
 
             <div class="space-y-2 pt-1">
               ${q.subItems.map(sub => `
@@ -5834,6 +5839,7 @@ function openExamViewerModal(examId, category) {
               </div>
               <span class="text-[10px] text-slate-400 font-mono shrink-0">${q.points}đ</span>
             </div>
+            ${(typeof window.getSpatialIllustrationHtml === 'function') ? window.getSpatialIllustrationHtml(q.question, exam.grade, exam.scope) : ''}
 
             <div class="flex items-center gap-2 pt-1">
               <span class="text-xs font-semibold text-slate-600">Đáp số:</span>
@@ -5872,6 +5878,7 @@ function openExamViewerModal(examId, category) {
             </div>
             <span class="text-[10px] text-slate-400 font-mono shrink-0">${q.points}đ</span>
           </div>
+          ${(typeof window.getSpatialIllustrationHtml === 'function') ? window.getSpatialIllustrationHtml(q.question, exam.grade, exam.scope) : ''}
 
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">Khu vực trình bày bài giải tự luận của học sinh:</label>
@@ -7132,8 +7139,18 @@ function renderLessonDiagram() {
   const contentEl = document.getElementById('lesson-diagram-content');
   const actionsEl = document.getElementById('lesson-diagram-actions');
 
+  const model3DKey = (window.mapTo3DModelKey && typeof window.mapTo3DModelKey === 'function')
+    ? window.mapTo3DModelKey(diagram.id, diagram.title, '')
+    : null;
+
   if (actionsEl) {
     actionsEl.innerHTML = `
+      ${model3DKey ? `
+        <button onclick="window.openSpatial3DStudioModal('${model3DKey}')" class="px-3 py-1.5 text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-xl shadow-xs transition flex items-center gap-1.5 shrink-0">
+          <i data-lucide="box" class="w-3.5 h-3.5"></i>
+          <span>Mở Lab 3D Động</span>
+        </button>
+      ` : ''}
       <button onclick="copyTikzCode('${diagram.id}')" class="px-3 py-1.5 text-xs font-bold bg-white text-indigo-700 hover:bg-indigo-50 border border-indigo-200 rounded-xl shadow-xs transition flex items-center gap-1.5 shrink-0">
         <i data-lucide="copy" class="w-3.5 h-3.5"></i>
         <span>Sao Chép Mã TikZ</span>
@@ -7146,11 +7163,52 @@ function renderLessonDiagram() {
   }
 
   if (contentEl) {
+    const lessonCardUid = 'lesson_diag_' + Math.random().toString(36).substring(2, 7);
     contentEl.innerHTML = `
-      <!-- Cột trái: Hình vẽ SVG vector sắc nét -->
-      <div class="lg:col-span-5 bg-white p-4 sm:p-5 rounded-2xl border border-indigo-100 shadow-sm flex flex-col items-center justify-center">
-        ${diagram.svg}
-        <div class="mt-3 text-center">
+      <!-- Cột trái: Hình vẽ 3D Động tương tác hoặc SVG vector sắc nét -->
+      <div class="lg:col-span-5 bg-white p-4 sm:p-5 rounded-2xl border border-indigo-100 shadow-sm flex flex-col justify-between">
+        ${model3DKey ? `
+          <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-100">
+            <span class="text-xs font-bold text-indigo-900 flex items-center gap-1">
+              <i data-lucide="box" class="w-3.5 h-3.5 text-indigo-600"></i> Mô hình hình học
+            </span>
+            <div class="flex items-center gap-1">
+              <button id="tab-btn-3d-${lessonCardUid}" onclick="window.switchDiagramMode('${lessonCardUid}', '3d')" 
+                class="px-2 py-0.5 text-[11px] font-bold rounded-lg bg-indigo-600 text-white shadow-2xs transition">
+                3D Động
+              </button>
+              <button id="tab-btn-2d-${lessonCardUid}" onclick="window.switchDiagramMode('${lessonCardUid}', '2d')" 
+                class="px-2 py-0.5 text-[11px] font-bold rounded-lg bg-slate-100 text-slate-600 hover:text-slate-900 transition">
+                2D SGK
+              </button>
+            </div>
+          </div>
+
+          <div id="pane-3d-${lessonCardUid}" class="relative w-full h-64 bg-slate-950 rounded-xl overflow-hidden border border-slate-800 shadow-inner group mb-2">
+            <canvas id="canvas-${lessonCardUid}" data-3d-model="${model3DKey}" class="w-full h-full cursor-grab active:cursor-grabbing block"></canvas>
+            <div class="absolute top-2 left-2 px-2 py-0.5 rounded bg-slate-900/80 text-[10px] text-slate-300 pointer-events-none">
+              Kéo chuột để xoay 360°
+            </div>
+            <div class="absolute bottom-2 right-2 flex items-center gap-1">
+              <button onclick="window.toggleViewerAutoRotate('${lessonCardUid}')" class="px-1.5 py-0.5 bg-slate-800/80 hover:bg-slate-700 text-slate-200 text-[10px] font-bold rounded">
+                Tự xoay
+              </button>
+              <button onclick="window.resetViewerCam('${lessonCardUid}')" class="px-1.5 py-0.5 bg-slate-800/80 hover:bg-slate-700 text-slate-200 text-[10px] font-bold rounded">
+                Góc chuẩn
+              </button>
+            </div>
+          </div>
+
+          <div id="pane-2d-${lessonCardUid}" class="hidden flex flex-col items-center justify-center py-2">
+            ${diagram.svg}
+          </div>
+        ` : `
+          <div class="flex items-center justify-center">
+            ${diagram.svg}
+          </div>
+        `}
+        
+        <div class="mt-2 text-center">
           <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-800 border border-indigo-200 font-mono">
             $${diagram.formula}$
           </span>

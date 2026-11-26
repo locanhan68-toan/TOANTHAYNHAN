@@ -122,6 +122,15 @@
           <span class="whitespace-nowrap">Hình Vẽ & TikZ</span>
         </a>
 
+        <!-- Thư mục mới: Không Gian 3D Động -->
+        <button onclick="window.openSpatial3DStudioModal()" class="nav-folder-link group flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-gradient-to-r from-indigo-50 to-purple-50 border border-indigo-200/90 hover:border-indigo-400 hover:from-indigo-100 hover:to-purple-100 text-indigo-900 transition whitespace-nowrap shrink-0 shadow-2xs">
+          <span class="w-5 h-5 rounded-lg bg-indigo-600 text-amber-300 flex items-center justify-center shrink-0 border border-indigo-500 group-hover:scale-110 transition">
+            <i data-lucide="box" class="w-3.5 h-3.5"></i>
+          </span>
+          <span class="whitespace-nowrap font-bold">Phòng Lab 3D Động</span>
+          <span class="px-1.5 py-0.2 rounded-full text-[9px] font-black uppercase bg-amber-400 text-slate-900 shadow-2xs">Mới</span>
+        </button>
+
         <!-- 6. Thư mục: Đấu Trường Online -->
         <a href="#dau-truong" class="nav-folder-link group flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-50/90 border border-slate-200/90 hover:bg-red-50/80 hover:border-red-300 text-slate-700 hover:text-red-600 transition whitespace-nowrap shrink-0 shadow-2xs">
           <span class="w-5 h-5 rounded-lg bg-red-50 text-red-600 flex items-center justify-center shrink-0 border border-red-200/60 group-hover:scale-110 group-hover:bg-red-600 group-hover:text-white transition">
@@ -4017,10 +4026,132 @@
     </div>
   </div>
 
+  <!-- MODAL: PHÒNG THÍ NGHIỆM HÌNH HỌC KHÔNG GIAN 3D ĐỘNG -->
+  <div id="modal-spatial-3d-studio" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-2 sm:p-4">
+    <div class="bg-slate-900 border-2 border-indigo-500/50 rounded-3xl w-full max-w-6xl max-h-[92vh] flex flex-col shadow-2xl text-white overflow-hidden">
+      <!-- HEADER -->
+      <div class="px-5 py-3.5 border-b border-indigo-500/30 flex items-center justify-between gap-3 bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-indigo-600/80 text-amber-300 flex items-center justify-center font-black shadow-md border border-indigo-400/50">
+            <i data-lucide="box" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h3 class="font-black text-slate-100 text-sm sm:text-base">Phòng Thí Nghiệm Hình Học Không Gian 3D Động</h3>
+              <span class="px-2 py-0.5 bg-amber-400/20 text-amber-300 text-[10px] font-black rounded-full uppercase border border-amber-400/40">Tương Tác 360°</span>
+            </div>
+            <p class="text-xs text-indigo-200/80 mt-0.5">Xoay 360°, phóng to, khảo sát hình chiếu, nét đứt/liền và hệ toạ độ Oxyz</p>
+          </div>
+        </div>
+        <button onclick="window.closeSpatial3DStudioModal()" class="w-8 h-8 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition border border-slate-700">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- BODY GRID -->
+      <div class="flex-1 overflow-y-auto p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- CỘT TRÁI (VIEWPORT 3D RỘNG LỚN) -->
+        <div class="lg:col-span-8 flex flex-col space-y-3">
+          <!-- KHUNG CANVAS 3D CHÍNH -->
+          <div class="relative w-full h-[380px] sm:h-[460px] bg-slate-950 rounded-2xl overflow-hidden border border-indigo-500/40 shadow-inner group">
+            <canvas id="studio-canvas-3d" class="w-full h-full cursor-grab active:cursor-grabbing block"></canvas>
+
+            <!-- HƯỚNG DẪN GÓC TRÊN -->
+            <div class="absolute top-3 left-3 px-3 py-1.5 rounded-xl bg-slate-900/80 backdrop-blur-sm text-xs text-slate-300 border border-slate-700/60 pointer-events-none flex items-center gap-2 shadow-sm">
+              <i data-lucide="move" class="w-3.5 h-3.5 text-amber-400 animate-pulse"></i>
+              <span>Giữ chuột trái / vuốt màn hình để xoay 360° • Lăn chuột để phóng to</span>
+            </div>
+
+            <!-- NÚT CHỤP / TẢI ẢNH GÓC QUAY -->
+            <button onclick="window.downloadStudio3DImage()" 
+              title="Xuất ảnh PNG chất lượng cao để làm đề thi / bài giảng"
+              class="absolute top-3 right-3 px-3 py-1.5 rounded-xl bg-indigo-600/90 hover:bg-indigo-500 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-md">
+              <i data-lucide="camera" class="w-3.5 h-3.5 text-amber-300"></i>
+              <span>Tải Ảnh 3D</span>
+            </button>
+
+            <!-- THANH ĐIỀU KHIỂN GÓC NHÌN & TỰ ĐỘNG XOAY -->
+            <div class="absolute bottom-3 inset-x-3 flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-slate-900/90 backdrop-blur-md rounded-2xl border border-slate-700/60 shadow-lg">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <button onclick="window.toggleStudioAutoRotate()" id="studio-btn-rotate"
+                  class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-xs border border-slate-700">
+                  <i data-lucide="rotate-cw" class="w-3.5 h-3.5 text-amber-400"></i>
+                  <span>Tự Xoay 360°</span>
+                </button>
+                <button onclick="window.resetStudioCam()" 
+                  class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-xs border border-slate-700">
+                  <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                  <span>Góc Mặc Định</span>
+                </button>
+              </div>
+
+              <div class="flex items-center gap-1 text-xs">
+                <span class="text-slate-400 text-[11px] font-bold mr-1">Góc nhìn:</span>
+                <button onclick="window.setStudioPreset('top')" class="px-2 py-1 bg-white/10 hover:bg-white/20 text-slate-200 rounded-lg text-xs font-bold transition">Trên Xuống</button>
+                <button onclick="window.setStudioPreset('front')" class="px-2 py-1 bg-white/10 hover:bg-white/20 text-slate-200 rounded-lg text-xs font-bold transition">Trực Diện</button>
+                <button onclick="window.setStudioPreset('side')" class="px-2 py-1 bg-white/10 hover:bg-white/20 text-slate-200 rounded-lg text-xs font-bold transition">Cạnh Bên</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CỘT PHẢI (DANH MỤC HÌNH 3D, CÔNG THỨC & TỌA ĐỘ ĐỈNH) -->
+        <div class="lg:col-span-4 flex flex-col space-y-4">
+          <!-- BẢNG CHỌN MÔ HÌNH HÌNH HỌC -->
+          <div class="bg-slate-950/80 p-4 rounded-2xl border border-indigo-500/30 space-y-3">
+            <label class="block text-xs font-bold text-amber-300 uppercase tracking-wider">
+              Chọn Dạng Hình Học Không Gian:
+            </label>
+            <select id="studio-model-select" onchange="window.onStudioModelChange()" 
+              class="w-full bg-slate-800 text-white border-2 border-indigo-500/50 rounded-xl px-3 py-2 text-xs sm:text-sm font-bold focus:outline-none focus:border-amber-400">
+              <optgroup label="1. Khối Chóp & Tứ Diện (Toán 11 & 12)">
+                <option value="pyramid_quad_sa">Hình chóp S.ABCD (SA ⊥ đáy)</option>
+                <option value="pyramid_regular_so">Hình chóp tứ giác đều S.ABCD (SO ⊥ đáy)</option>
+                <option value="tetra_sa">Tứ diện S.ABC (SA ⊥ đáy ABC)</option>
+                <option value="tetra_regular">Khối tứ diện đều ABCD</option>
+                <option value="spatial_cross_section">Thiết diện cắt hình chóp (MNP)</option>
+                <option value="spatial_angle_dist">Góc giữa đường thẳng d và mp (P)</option>
+              </optgroup>
+              <optgroup label="2. Khối Lăng Trụ & Khối Hộp">
+                <option value="prism_triangular">Lăng trụ đứng tam giác ABC.A'B'C'</option>
+                <option value="cube_box">Hình hộp chữ nhật & Lập phương ABCD.A'B'C'D'</option>
+              </optgroup>
+              <optgroup label="3. Khối Tròn Xoay (Nón, Trụ, Cầu - Toán 9 & 12)">
+                <option value="cone_round">Hình nón tròn xoay (Đỉnh S, R, h, l)</option>
+                <option value="cylinder_round">Hình trụ tròn xoay (Trục OO', R, h)</option>
+                <option value="sphere_round">Mặt cầu tâm O & Thiết diện cắt</option>
+              </optgroup>
+              <optgroup label="4. Hình Học Tọa Độ Oxyz (Toán 12)">
+                <option value="oxyz_system">Hệ trục tọa độ Oxyz & Điểm M(x,y,z)</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <!-- THÔNG TIN TOÁN HỌC & CÔNG THỨC -->
+          <div class="bg-slate-950/80 p-4 rounded-2xl border border-indigo-500/30 space-y-2 flex-1">
+            <h4 id="studio-model-title" class="text-sm font-black text-amber-300">Tiêu đề mô hình</h4>
+            <p id="studio-model-desc" class="text-xs text-indigo-200/90 leading-relaxed">Mô tả chi tiết</p>
+            <div id="studio-model-formula" class="p-2.5 bg-indigo-950/90 rounded-xl border border-indigo-500/40 text-center font-mono text-amber-300 text-xs mt-2">
+              Công thức
+            </div>
+
+            <!-- TỌA ĐỘ VÀ ĐẶC ĐIỂM ĐỈNH -->
+            <div class="pt-2">
+              <h5 class="text-[11px] font-bold text-slate-400 uppercase mb-2">Tọa độ các đỉnh trong không gian:</h5>
+              <div id="studio-vertices-list" class="space-y-1.5 max-h-40 overflow-y-auto pr-1">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- SCRIPTS -->
   <script src="curriculum-review-bank.js"></script>
   <script src="data.js"></script>
   <script src="curriculum-kntt.js"></script>
+  <script src="spatial-geometry-3d.js"></script>
   <script src="math-diagrams-tikz.js"></script>
   <script src="curriculum-knowledge.js"></script>
   <script src="curriculum-grade9.js"></script>

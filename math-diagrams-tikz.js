@@ -8328,23 +8328,117 @@ window.getSpatialIllustrationHtml = function(questionText, gradeId, chapterId, l
   if (opts.diagramId) {
     const directDiag = window.MATH_TIKZ_LIBRARY.find(d => d.id === opts.diagramId);
     if (directDiag) {
-      return renderDiagramCard(directDiag);
+      return renderDiagramCard(directDiag, q);
     }
   }
 
-  // Helper hàm render card hình vẽ
-  function renderDiagramCard(diagram) {
-    return `
-      <div class="my-2.5 p-3 bg-white/95 rounded-xl border border-indigo-100 shadow-2xs flex flex-col sm:flex-row items-center gap-3">
-        <div class="w-full sm:w-44 shrink-0 bg-slate-50/70 rounded-lg p-1.5 border border-slate-100 flex items-center justify-center">
-          ${diagram.svg}
-        </div>
-        <div class="text-xs text-slate-600 space-y-1 flex-1">
-          <div class="font-bold text-indigo-900 flex items-center gap-1.5">
-            <i data-lucide="box" class="w-3.5 h-3.5 text-indigo-600"></i>
-            <span>Hình minh họa: ${diagram.title}</span>
+  // Helper hàm render card hình vẽ (Tích hợp Không gian Hình học 3D Động Xoay 360 độ)
+  function renderDiagramCard(diagram, questionText) {
+    const model3DKey = (window.mapTo3DModelKey && typeof window.mapTo3DModelKey === 'function')
+      ? window.mapTo3DModelKey(diagram.id, diagram.title, questionText)
+      : null;
+
+    if (!model3DKey) {
+      return `
+        <div class="my-2.5 p-3 bg-white/95 rounded-xl border border-indigo-100 shadow-2xs flex flex-col sm:flex-row items-center gap-3">
+          <div class="w-full sm:w-44 shrink-0 bg-slate-50/70 rounded-lg p-1.5 border border-slate-100 flex items-center justify-center">
+            ${diagram.svg}
           </div>
-          <p class="text-[11px] text-slate-500 leading-relaxed">${diagram.desc}</p>
+          <div class="text-xs text-slate-600 space-y-1 flex-1">
+            <div class="font-bold text-indigo-900 flex items-center gap-1.5">
+              <i data-lucide="box" class="w-3.5 h-3.5 text-indigo-600"></i>
+              <span>Hình minh họa: ${diagram.title}</span>
+            </div>
+            <p class="text-[11px] text-slate-500 leading-relaxed">${diagram.desc}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    const cardUid = 'sp3d_' + Math.random().toString(36).substring(2, 8);
+
+    return `
+      <div class="my-3 p-3.5 bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 rounded-2xl border-2 border-indigo-500/40 shadow-lg text-white">
+        <!-- HEADER THANH ĐIỀU HƯỚNG TAB 3D ĐỘNG VS 2D SGK -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2.5 border-b border-indigo-500/30">
+          <div class="flex items-center gap-2">
+            <span class="w-7 h-7 rounded-xl bg-indigo-600 text-amber-300 flex items-center justify-center font-bold text-xs shrink-0 border border-indigo-400/50">
+              <i data-lucide="box" class="w-4 h-4"></i>
+            </span>
+            <div>
+              <h4 class="text-xs sm:text-sm font-black text-amber-300 leading-snug">${diagram.title}</h4>
+              <p class="text-[11px] text-indigo-200/80">Hình học không gian động • Tương tác xoay 360°</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <!-- TABS SWITCHER -->
+            <button id="tab-btn-3d-${cardUid}" onclick="window.switchDiagramMode('${cardUid}', '3d')" 
+              class="px-2.5 py-1 text-xs font-bold rounded-lg bg-indigo-600 text-white shadow-xs transition flex items-center gap-1">
+              <i data-lucide="rotate-cw" class="w-3 h-3 text-amber-300"></i>
+              <span>3D Động</span>
+            </button>
+            <button id="tab-btn-2d-${cardUid}" onclick="window.switchDiagramMode('${cardUid}', '2d')" 
+              class="px-2.5 py-1 text-xs font-bold rounded-lg bg-slate-800 text-slate-300 hover:text-white transition flex items-center gap-1">
+              <i data-lucide="image" class="w-3 h-3"></i>
+              <span>2D SGK</span>
+            </button>
+            <!-- MỞ PHÒNG LAB TOÀN MÀN HÌNH -->
+            <button onclick="window.openSpatial3DStudioModal('${model3DKey}')" 
+              title="Mở toàn màn hình trong Phòng Lab 3D"
+              class="px-2.5 py-1 text-xs font-bold rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 transition flex items-center gap-1 shadow-xs">
+              <i data-lucide="maximize-2" class="w-3 h-3"></i>
+              <span class="hidden sm:inline">Phòng Lab</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- PANE 1: 3D INTERACTIVE CANVAS -->
+        <div id="pane-3d-${cardUid}" class="space-y-2">
+          <div class="relative w-full h-64 sm:h-72 bg-slate-950 rounded-xl overflow-hidden border border-indigo-500/30 shadow-inner group">
+            <canvas id="canvas-${cardUid}" data-3d-model="${model3DKey}" class="w-full h-full cursor-grab active:cursor-grabbing block"></canvas>
+
+            <div class="absolute top-2 left-2.5 px-2.5 py-1 rounded-lg bg-slate-900/80 backdrop-blur-sm text-[11px] text-slate-300 border border-slate-700/60 pointer-events-none flex items-center gap-1.5">
+              <i data-lucide="move" class="w-3 h-3 text-amber-400 animate-pulse"></i>
+              <span>Giữ chuột / vuốt để xoay 360° • Lăn chuột phóng to</span>
+            </div>
+
+            <div class="absolute bottom-2 inset-x-2 flex items-center justify-between gap-1.5 px-2 py-1.5 bg-slate-900/85 backdrop-blur-md rounded-xl border border-slate-700/60">
+              <div class="flex items-center gap-1">
+                <button onclick="window.toggleViewerAutoRotate('${cardUid}')" id="btn-rotate-${cardUid}"
+                  class="px-2 py-1 bg-white/10 hover:bg-white/20 text-slate-200 text-[10px] font-bold rounded-lg transition flex items-center gap-1">
+                  <i data-lucide="rotate-cw" class="w-3 h-3 text-amber-400"></i>
+                  <span id="txt-rotate-${cardUid}">Tự Xoay</span>
+                </button>
+                <button onclick="window.resetViewerCam('${cardUid}')" 
+                  class="px-2 py-1 bg-white/10 hover:bg-white/20 text-slate-200 text-[10px] font-bold rounded-lg transition flex items-center gap-1">
+                  <i data-lucide="refresh-cw" class="w-3 h-3"></i>
+                  <span>Góc Chuẩn</span>
+                </button>
+              </div>
+              <div class="flex items-center gap-1 text-[10px]">
+                <button onclick="window.setViewerPreset('${cardUid}', 'top')" class="px-1.5 py-1 bg-white/10 hover:bg-white/20 text-slate-300 rounded font-bold transition">Trên</button>
+                <button onclick="window.setViewerPreset('${cardUid}', 'front')" class="px-1.5 py-1 bg-white/10 hover:bg-white/20 text-slate-300 rounded font-bold transition">Trước</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANE 2: 2D SGK VECTOR SVG (MẶC ĐỊNH ẨN) -->
+        <div id="pane-2d-${cardUid}" class="hidden bg-white p-3 rounded-xl border border-slate-200 text-slate-800">
+          <div class="max-w-md mx-auto flex items-center justify-center">
+            ${diagram.svg}
+          </div>
+        </div>
+
+        <!-- MÔ TẢ & CÔNG THỨC -->
+        <div class="mt-2.5 space-y-1.5 text-xs">
+          <p class="text-indigo-200/90 leading-relaxed">${diagram.desc}</p>
+          ${diagram.formula ? `
+            <div class="p-2 bg-indigo-950/80 rounded-xl border border-indigo-500/30 text-center font-mono text-amber-300 text-[11px]">
+              $${diagram.formula}$
+            </div>
+          ` : ''}
         </div>
       </div>
     `;
@@ -8551,7 +8645,7 @@ window.getSpatialIllustrationHtml = function(questionText, gradeId, chapterId, l
   const diagram = window.MATH_TIKZ_LIBRARY.find(d => d.id === matchedId);
   if (!diagram) return "";
 
-  return renderDiagramCard(diagram);
+  return renderDiagramCard(diagram, q);
 };
 
 // Sao chép mã TikZ LaTeX vào clipboard
