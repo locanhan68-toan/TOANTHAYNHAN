@@ -8393,49 +8393,52 @@ window.getSpatialIllustrationHtml = function(questionText, gradeId, chapterId, l
           </div>
         </div>
 
-        <!-- PANE 1: 3D INTERACTIVE CANVAS -->
+        <!-- PANE 1: 3D INTERACTIVE CANVAS (KHUNG CAO LỚN CHIẾM ĐA SỐ KHUNG HÌNH) -->
         <div id="pane-3d-${cardUid}" class="space-y-2">
-          <div class="relative w-full h-64 sm:h-72 bg-slate-950 rounded-xl overflow-hidden border border-indigo-500/30 shadow-inner group">
+          <div class="relative w-full h-[450px] sm:h-[500px] md:h-[540px] bg-slate-950 rounded-2xl overflow-hidden border border-indigo-500/40 shadow-inner group">
             <canvas id="canvas-${cardUid}" data-3d-model="${model3DKey}" class="w-full h-full cursor-grab active:cursor-grabbing block"></canvas>
 
-            <div class="absolute top-2 left-2.5 px-2.5 py-1 rounded-lg bg-slate-900/80 backdrop-blur-sm text-[11px] text-slate-300 border border-slate-700/60 pointer-events-none flex items-center gap-1.5">
-              <i data-lucide="move" class="w-3 h-3 text-amber-400 animate-pulse"></i>
+            <!-- Hướng dẫn góc trên bên trái -->
+            <div class="absolute top-3 left-3 px-3 py-1.5 rounded-xl bg-slate-900/80 backdrop-blur-sm text-xs text-slate-300 border border-slate-700/60 pointer-events-none flex items-center gap-1.5 shadow-sm">
+              <i data-lucide="move" class="w-3.5 h-3.5 text-amber-400 animate-pulse"></i>
               <span>Giữ chuột / vuốt để xoay 360° • Lăn chuột phóng to</span>
             </div>
 
-            <div class="absolute bottom-2 inset-x-2 flex items-center justify-between gap-1.5 px-2 py-1.5 bg-slate-900/85 backdrop-blur-md rounded-xl border border-slate-700/60">
-              <div class="flex items-center gap-1">
-                <button onclick="window.toggleViewerAutoRotate('${cardUid}')" id="btn-rotate-${cardUid}"
-                  class="px-2 py-1 bg-white/10 hover:bg-white/20 text-slate-200 text-[10px] font-bold rounded-lg transition flex items-center gap-1">
-                  <i data-lucide="rotate-cw" class="w-3 h-3 text-amber-400"></i>
-                  <span id="txt-rotate-${cardUid}">Tự Xoay</span>
-                </button>
-                <button onclick="window.resetViewerCam('${cardUid}')" 
-                  class="px-2 py-1 bg-white/10 hover:bg-white/20 text-slate-200 text-[10px] font-bold rounded-lg transition flex items-center gap-1">
-                  <i data-lucide="refresh-cw" class="w-3 h-3"></i>
-                  <span>Góc Chuẩn</span>
-                </button>
-              </div>
-              <div class="flex items-center gap-1 text-[10px]">
-                <button onclick="window.setViewerPreset('${cardUid}', 'top')" class="px-1.5 py-1 bg-white/10 hover:bg-white/20 text-slate-300 rounded font-bold transition">Trên</button>
-                <button onclick="window.setViewerPreset('${cardUid}', 'front')" class="px-1.5 py-1 bg-white/10 hover:bg-white/20 text-slate-300 rounded font-bold transition">Trước</button>
-              </div>
+            <!-- Thanh điều khiển thu nhỏ ở góc phải dưới (không che khuất hình đáy) -->
+            <div class="absolute bottom-3 right-3 flex items-center gap-1.5 p-1.5 bg-slate-900/80 hover:bg-slate-900/95 backdrop-blur-md rounded-xl border border-slate-700/60 shadow-lg transition">
+              <button onclick="window.toggleViewerAutoRotate('${cardUid}')" id="btn-rotate-${cardUid}"
+                class="px-2.5 py-1.5 bg-white/10 hover:bg-white/20 text-slate-200 text-xs font-bold rounded-lg transition flex items-center gap-1.5">
+                <i data-lucide="rotate-cw" class="w-3.5 h-3.5 text-amber-400"></i>
+                <span id="txt-rotate-${cardUid}">Tự Xoay</span>
+              </button>
+              <button onclick="window.resetViewerCam('${cardUid}')" 
+                class="px-2.5 py-1.5 bg-white/10 hover:bg-white/20 text-slate-200 text-xs font-bold rounded-lg transition flex items-center gap-1.5">
+                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                <span>Góc Chuẩn</span>
+              </button>
+              <div class="w-px h-4 bg-slate-700 mx-0.5"></div>
+              <button onclick="window.setViewerPreset('${cardUid}', 'top')" class="px-2 py-1.5 bg-white/10 hover:bg-white/20 text-slate-300 text-xs font-bold rounded-lg transition">Trên</button>
+              <button onclick="window.setViewerPreset('${cardUid}', 'front')" class="px-2 py-1.5 bg-white/10 hover:bg-white/20 text-slate-300 text-xs font-bold rounded-lg transition">Trước</button>
+              <button onclick="window.setViewerPreset('${cardUid}', 'side')" class="px-2 py-1.5 bg-white/10 hover:bg-white/20 text-slate-300 text-xs font-bold rounded-lg transition">Cạnh</button>
             </div>
           </div>
         </div>
 
         <!-- PANE 2: 2D SGK VECTOR SVG (MẶC ĐỊNH ẨN) -->
-        <div id="pane-2d-${cardUid}" class="hidden bg-white p-3 rounded-xl border border-slate-200 text-slate-800">
+        <div id="pane-2d-${cardUid}" class="hidden bg-white p-4 rounded-xl border border-slate-200 text-slate-800">
           <div class="max-w-md mx-auto flex items-center justify-center">
             ${diagram.svg}
           </div>
         </div>
 
-        <!-- MÔ TẢ & CÔNG THỨC -->
-        <div class="mt-2.5 space-y-1.5 text-xs">
-          <p class="text-indigo-200/90 leading-relaxed">${diagram.desc}</p>
+        <!-- MÔ TẢ & CÔNG THỨC GỌN GÀNG (FOOTER CHIẾM DIỆN TÍCH NHỎ) -->
+        <div class="mt-2.5 px-3.5 py-2.5 bg-slate-950/70 rounded-xl border border-indigo-500/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 text-xs">
+          <div class="flex items-center gap-2 text-indigo-200/90 leading-relaxed flex-1">
+            <i data-lucide="info" class="w-4 h-4 text-indigo-400 shrink-0"></i>
+            <span>${diagram.desc}</span>
+          </div>
           ${diagram.formula ? `
-            <div class="p-2 bg-indigo-950/80 rounded-xl border border-indigo-500/30 text-center font-mono text-amber-300 text-[11px]">
+            <div class="px-3 py-1 bg-indigo-950/90 rounded-lg border border-indigo-500/40 text-center font-mono text-amber-300 text-xs shrink-0 whitespace-nowrap shadow-xs">
               $${diagram.formula}$
             </div>
           ` : ''}

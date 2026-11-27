@@ -7184,18 +7184,21 @@ function renderLessonDiagram() {
             </div>
           </div>
 
-          <div id="pane-3d-${lessonCardUid}" class="relative w-full h-64 bg-slate-950 rounded-xl overflow-hidden border border-slate-800 shadow-inner group mb-2">
+          <div id="pane-3d-${lessonCardUid}" class="relative w-full h-[440px] sm:h-[500px] bg-slate-950 rounded-2xl overflow-hidden border border-indigo-500/30 shadow-inner group mb-2">
             <canvas id="canvas-${lessonCardUid}" data-3d-model="${model3DKey}" class="w-full h-full cursor-grab active:cursor-grabbing block"></canvas>
-            <div class="absolute top-2 left-2 px-2 py-0.5 rounded bg-slate-900/80 text-[10px] text-slate-300 pointer-events-none">
-              Kéo chuột để xoay 360°
+            <div class="absolute top-2 left-2 px-2.5 py-1 rounded-lg bg-slate-900/80 text-[11px] text-slate-300 pointer-events-none flex items-center gap-1.5 border border-slate-700/60">
+              <i data-lucide="move" class="w-3 h-3 text-amber-400"></i>
+              <span>Kéo chuột để xoay 360° • Lăn chuột phóng to</span>
             </div>
-            <div class="absolute bottom-2 right-2 flex items-center gap-1">
-              <button onclick="window.toggleViewerAutoRotate('${lessonCardUid}')" class="px-1.5 py-0.5 bg-slate-800/80 hover:bg-slate-700 text-slate-200 text-[10px] font-bold rounded">
+            <div class="absolute bottom-2.5 right-2.5 flex items-center gap-1 p-1 bg-slate-900/80 backdrop-blur-md rounded-xl border border-slate-700/60 shadow-md">
+              <button onclick="window.toggleViewerAutoRotate('${lessonCardUid}')" class="px-2 py-1 bg-white/10 hover:bg-white/20 text-slate-200 text-[11px] font-bold rounded-lg transition">
                 Tự xoay
               </button>
-              <button onclick="window.resetViewerCam('${lessonCardUid}')" class="px-1.5 py-0.5 bg-slate-800/80 hover:bg-slate-700 text-slate-200 text-[10px] font-bold rounded">
+              <button onclick="window.resetViewerCam('${lessonCardUid}')" class="px-2 py-1 bg-white/10 hover:bg-white/20 text-slate-200 text-[11px] font-bold rounded-lg transition">
                 Góc chuẩn
               </button>
+              <button onclick="window.setViewerPreset('${lessonCardUid}', 'top')" class="px-1.5 py-1 bg-white/10 hover:bg-white/20 text-slate-300 text-[11px] font-bold rounded-lg transition">Trên</button>
+              <button onclick="window.setViewerPreset('${lessonCardUid}', 'front')" class="px-1.5 py-1 bg-white/10 hover:bg-white/20 text-slate-300 text-[11px] font-bold rounded-lg transition">Trước</button>
             </div>
           </div>
 

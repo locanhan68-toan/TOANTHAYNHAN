@@ -4049,11 +4049,11 @@
       </div>
 
       <!-- BODY GRID -->
-      <div class="flex-1 overflow-y-auto p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <!-- CỘT TRÁI (VIEWPORT 3D RỘNG LỚN) -->
-        <div class="lg:col-span-8 flex flex-col space-y-3">
+      <div class="flex-1 overflow-y-auto p-3 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
+        <!-- CỘT TRÁI (VIEWPORT 3D RỘNG LỚN CHIẾM ĐA SỐ KHUNG HÌNH) -->
+        <div class="lg:col-span-9 flex flex-col space-y-3">
           <!-- KHUNG CANVAS 3D CHÍNH -->
-          <div class="relative w-full h-[380px] sm:h-[460px] bg-slate-950 rounded-2xl overflow-hidden border border-indigo-500/40 shadow-inner group">
+          <div class="relative w-full h-[480px] sm:h-[560px] lg:h-[620px] bg-slate-950 rounded-2xl overflow-hidden border border-indigo-500/40 shadow-inner group">
             <canvas id="studio-canvas-3d" class="w-full h-full cursor-grab active:cursor-grabbing block"></canvas>
 
             <!-- HƯỚNG DẪN GÓC TRÊN -->
@@ -4070,8 +4070,8 @@
               <span>Tải Ảnh 3D</span>
             </button>
 
-            <!-- THANH ĐIỀU KHIỂN GÓC NHÌN & TỰ ĐỘNG XOAY -->
-            <div class="absolute bottom-3 inset-x-3 flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-slate-900/90 backdrop-blur-md rounded-2xl border border-slate-700/60 shadow-lg">
+            <!-- THANH ĐIỀU KHIỂN GÓC NHÌN & TỰ ĐỘNG XOAY THU GỌN -->
+            <div class="absolute bottom-3 right-3 flex flex-wrap items-center gap-2 p-2 bg-slate-900/90 backdrop-blur-md rounded-2xl border border-slate-700/60 shadow-lg">
               <div class="flex items-center gap-1.5 flex-wrap">
                 <button onclick="window.toggleStudioAutoRotate()" id="studio-btn-rotate"
                   class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-xs border border-slate-700">
@@ -4096,7 +4096,7 @@
         </div>
 
         <!-- CỘT PHẢI (DANH MỤC HÌNH 3D, CÔNG THỨC & TỌA ĐỘ ĐỈNH) -->
-        <div class="lg:col-span-4 flex flex-col space-y-4">
+        <div class="lg:col-span-3 flex flex-col space-y-4">
           <!-- BẢNG CHỌN MÔ HÌNH HÌNH HỌC -->
           <div class="bg-slate-950/80 p-4 rounded-2xl border border-indigo-500/30 space-y-3">
             <label class="block text-xs font-bold text-amber-300 uppercase tracking-wider">

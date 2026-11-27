@@ -1554,8 +1554,8 @@
     initCanvasSize() {
       const rect = this.canvas.getBoundingClientRect();
       const dpr = window.devicePixelRatio || 1;
-      const w = rect.width > 0 ? rect.width : (this.isStudio ? 700 : 360);
-      const h = rect.height > 0 ? rect.height : (this.isStudio ? 460 : 250);
+      const w = rect.width > 0 ? rect.width : (this.isStudio ? 850 : 540);
+      const h = rect.height > 0 ? rect.height : (this.isStudio ? 600 : 480);
 
       this.width = w;
       this.height = h;
@@ -1712,7 +1712,7 @@
         p = Math3D.rotY(p, this.yaw);
         p = Math3D.rotX(p, this.pitch);
         transformedVertices[v.id] = p;
-        projectedMap[v.id] = Math3D.project(p, w, h, this.dist, this.fov);
+        projectedMap[v.id] = Math3D.project(p, w, h, this.dist, this.fov, 0, 15);
       });
 
       // Nếu là hình khối tròn xoay (Nón, Trụ, Cầu)
@@ -1763,8 +1763,8 @@
         p2 = Math3D.rotY(p2, this.yaw);
         p2 = Math3D.rotX(p2, this.pitch);
 
-        const proj1 = Math3D.project(p1, w, h, this.dist, this.fov);
-        const proj2 = Math3D.project(p2, w, h, this.dist, this.fov);
+        const proj1 = Math3D.project(p1, w, h, this.dist, this.fov, 0, 15);
+        const proj2 = Math3D.project(p2, w, h, this.dist, this.fov, 0, 15);
 
         ctx.beginPath();
         ctx.moveTo(proj1.x, proj1.y);
@@ -1866,7 +1866,7 @@
           p = Math3D.rotX(p, this.pitch);
           ringPoints.push({
             origZ: Math.sin(theta),
-            proj: Math3D.project(p, w, h, this.dist, this.fov)
+            proj: Math3D.project(p, w, h, this.dist, this.fov, 0, 15)
           });
         }
 
@@ -1907,7 +1907,7 @@
             let p = { x: cutR * Math.cos(theta), y: this.model.cutDist, z: cutR * Math.sin(theta) };
             p = Math3D.rotY(p, this.yaw);
             p = Math3D.rotX(p, this.pitch);
-            const proj = Math3D.project(p, w, h, this.dist, this.fov);
+            const proj = Math3D.project(p, w, h, this.dist, this.fov, 0, 15);
             if (i === 0) ctx.moveTo(proj.x, proj.y);
             else ctx.lineTo(proj.x, proj.y);
           }
@@ -1935,7 +1935,7 @@
       const axisLen = 140;
       const o = Math3D.project(
         Math3D.rotX(Math3D.rotY({ x: 0, y: 0, z: 0 }, this.yaw), this.pitch),
-        w, h, this.dist, this.fov
+        w, h, this.dist, this.fov, 0, 15
       );
 
       const axes = [
@@ -1947,7 +1947,7 @@
       axes.forEach(a => {
         let pRot = Math3D.rotY(a.p, this.yaw);
         pRot = Math3D.rotX(pRot, this.pitch);
-        const pProj = Math3D.project(pRot, w, h, this.dist, this.fov);
+        const pProj = Math3D.project(pRot, w, h, this.dist, this.fov, 0, 15);
 
         ctx.save();
         ctx.strokeStyle = a.color;
